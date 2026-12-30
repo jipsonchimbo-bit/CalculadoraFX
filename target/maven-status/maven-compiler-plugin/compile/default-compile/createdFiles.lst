@@ -3,6 +3,7 @@ ec\edu\espoch\calculadorainterface\App.class
 ec\edu\espoch\calculadorainterface\model\access\InterCalculadora.class
 module-info.class
 ec\edu\espoch\calculadorainterface\controller\interfaces\ControllerInterfaces.class
+ec\edu\espoch\calculadorainterface\model\stack\PilaCalculadora.class
 ec\edu\espoch\calculadorainterface\model\object\Calculadora.class
 ec\edu\espoch\calculadorainterface\controller\model\ControllerModel.class
 ec\edu\espoch\calculadorainterface\model\queue\ColaCalculadora.class

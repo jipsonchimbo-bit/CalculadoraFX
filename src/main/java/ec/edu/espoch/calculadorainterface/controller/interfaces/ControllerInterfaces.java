@@ -3,6 +3,7 @@ package ec.edu.espoch.calculadorainterface.controller.interfaces;
 import ec.edu.espoch.calculadorainterface.controller.model.ControllerModel;
 import ec.edu.espoch.calculadorainterface.model.object.Calculadora;
 import ec.edu.espoch.calculadorainterface.model.queue.ColaCalculadora;
+import ec.edu.espoch.calculadorainterface.model.stack.PilaCalculadora;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -13,9 +14,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-/**
- * FXML Controller class
- */
 public class ControllerInterfaces implements Initializable {
 
     @FXML
@@ -29,11 +27,19 @@ public class ControllerInterfaces implements Initializable {
     @FXML
     private Button btnAtenderCola;
     @FXML
+    private Button btnVerTope;
+    @FXML
+    private Button btnDesapilar;
+    @FXML
+    private Button btnEliminarHistorial;
+    @FXML
     private Label lblResultado;
     @FXML
     private Label lblError;
     @FXML
     private TextArea txtCola;
+    @FXML
+    private TextArea txtPila;
 
     private ControllerModel controllerModel;
 
@@ -65,6 +71,21 @@ public class ControllerInterfaces implements Initializable {
         controllerModel.atenderSiguienteCola();
     }
 
+    @FXML
+    private void handleVerTope(ActionEvent event) {
+        controllerModel.verTopePila();
+    }
+
+    @FXML
+    private void handleDesapilar(ActionEvent event) {
+        controllerModel.desapilarUltimo();
+    }
+
+    @FXML
+    private void handleEliminarHistorial(ActionEvent event) {
+        controllerModel.eliminarHistorial();
+    }
+
     public String getNumOne() {
         return txtNumero1.getText();
     }
@@ -83,13 +104,19 @@ public class ControllerInterfaces implements Initializable {
         lblResultado.setText(mensaje);
     }
 
-    public void actualizarCola(ColaCalculadora colaCalculadora) {
-        if (txtCola == null) {
-            return;
+    public void actualizarEstructuras(ColaCalculadora cola, PilaCalculadora pila) {
+        if (txtCola != null) {
+            txtCola.setText(formatearLista(cola.obtenerTodo()));
         }
+        if (txtPila != null) {
+            txtPila.setText(formatearLista(pila.obtenerTodo()));
+        }
+    }
+
+    private String formatearLista(Iterable<Calculadora> elementos) {
         StringBuilder sb = new StringBuilder();
         int i = 1;
-        for (Calculadora c : colaCalculadora.obtenerTodo()) {
+        for (Calculadora c : elementos) {
             sb.append(i++)
               .append(". ")
               .append(c.getNumUno())
@@ -99,7 +126,7 @@ public class ControllerInterfaces implements Initializable {
               .append(c.getNumUno() + c.getNumDos())
               .append("\n");
         }
-        txtCola.setText(sb.toString());
+        return sb.toString();
     }
 
     public void mostrarError() {

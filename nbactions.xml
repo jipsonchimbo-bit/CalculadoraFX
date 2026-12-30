@@ -6,15 +6,18 @@
             <packaging>jar</packaging>
         </packagings>
         <goals>
-            <goal>clean</goal>
-            <goal>javafx:run</goal>
+            <goal>process-classes</goal>
+            <goal>org.openjfx:javafx-maven-plugin:0.0.8:run</goal>
         </goals>
     </action>
     <action>
         <actionName>debug</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
         <goals>
-            <goal>clean</goal>
-            <goal>javafx:run@ide-debug</goal>
+            <goal>process-classes</goal>
+            <goal>org.openjfx:javafx-maven-plugin:0.0.8:run</goal>
         </goals>
         <properties>
             <jpda.listen>true</jpda.listen>
@@ -22,18 +25,15 @@
     </action>
     <action>
         <actionName>profile</actionName>
+        <packagings>
+            <packaging>jar</packaging>
+        </packagings>
         <goals>
-            <goal>clean</goal>
-            <goal>javafx:run@ide-profile</goal>
+            <goal>process-classes</goal>
+            <goal>org.openjfx:javafx-maven-plugin:0.0.8:run</goal>
         </goals>
-    </action>
-    <action>
-        <actionName>CUSTOM-jlink</actionName>
-        <displayName>jlink</displayName>
-        <goals>
-            <goal>clean</goal>
-            <goal>compile</goal>
-            <goal>javafx:jlink</goal>
-        </goals>
+        <properties>
+            <netbeans.profiler.enabled>true</netbeans.profiler.enabled>
+        </properties>
     </action>
 </actions>

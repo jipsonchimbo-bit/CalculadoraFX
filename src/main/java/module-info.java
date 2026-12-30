@@ -8,4 +8,7 @@ module ec.edu.espoch.calculadorainterface {
 
     exports ec.edu.espoch.calculadorainterface;
     exports ec.edu.espoch.calculadorainterface.controller.interfaces;
+    exports ec.edu.espoch.calculadorainterface.model.object;
+    exports ec.edu.espoch.calculadorainterface.model.queue;
+    exports ec.edu.espoch.calculadorainterface.model.stack;
 }

@@ -1,0 +1,4 @@
+--patch-module
+ec.edu.espoch.calculadorainterface=_
+--add-reads
+ec.edu.espoch.calculadorainterface=ALL-UNNAMED

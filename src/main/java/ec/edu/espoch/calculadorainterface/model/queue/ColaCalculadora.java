@@ -59,6 +59,16 @@ public class ColaCalculadora {
         return tamano;
     }
 
+    public void limpiar() {
+        for (int i = 0; i < tamano; i++) {
+            int indice = (frente + i) % vector.length;
+            vector[indice] = null;
+        }
+        frente = 0;
+        fin = 0;
+        tamano = 0;
+    }
+
     public List<Calculadora> obtenerTodo() {
         List<Calculadora> elementos = new ArrayList<>(tamano);
         for (int i = 0; i < tamano; i++) {
