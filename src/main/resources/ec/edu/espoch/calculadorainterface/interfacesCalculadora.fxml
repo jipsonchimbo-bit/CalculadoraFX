@@ -4,24 +4,25 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="560.0" prefWidth="640.0" styleClass="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.espoch.calculadorainterface.controller.interfaces.ControllerInterfaces">
+<StackPane prefHeight="680.0" prefWidth="680.0" styleClass="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.espoch.calculadorainterface.controller.interfaces.ControllerInterfaces">
     <stylesheets>
         <URL value="@styles/interfacescalculadora.css"/>
     </stylesheets>
     <padding>
-        <Insets bottom="28.0" left="28.0" right="28.0" top="28.0"/>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
     </padding>
-    <VBox maxHeight="-Infinity" maxWidth="520.0" spacing="18.0" styleClass="card">
+    <VBox maxHeight="-Infinity" maxWidth="540.0" spacing="14.0" styleClass="card">
         <HBox alignment="CENTER_LEFT" spacing="14.0">
             <Label minHeight="46.0" minWidth="46.0" styleClass="brand-icon" text="+"/>
             <VBox spacing="2.0">
                 <Label styleClass="title" text="Calculadora Fausto"/>
-                <Label styleClass="subtitle" text="Suma de dos números "/>
+                <Label styleClass="subtitle" text="Suma de dos números + Cola FIFO"/>
             </VBox>
         </HBox>
 
@@ -35,16 +36,19 @@
             <TextField fx:id="txtNumero2" promptText="Ejemplo: 8 o 3.75" styleClass="input-field"/>
         </VBox>
 
-        <HBox spacing="12.0">
+        <HBox spacing="10.0">
             <Button fx:id="btnCalcular" maxWidth="Infinity" onAction="#handleCalcular" styleClass="btn-primary" text="Calcular" HBox.hgrow="ALWAYS"/>
             <Button fx:id="btnLimpiar" maxWidth="Infinity" onAction="#handleLimpiar" styleClass="btn-secondary" text="Limpiar" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnAtenderCola" maxWidth="Infinity" onAction="#handleAtenderCola" styleClass="btn-queue" text="Atender Cola" HBox.hgrow="ALWAYS"/>
         </HBox>
 
         <Label fx:id="lblResultado" styleClass="result-label" text="Resultado:" wrapText="true"/>
 
-        <Label styleClass="hint" text=" " wrapText="true"/>
-
-
         <Label fx:id="lblError" managed="false" styleClass="error-label" text="" visible="false" wrapText="true"/>
+
+        <VBox spacing="6.0">
+            <Label styleClass="field-label" text="Cola de operaciones"/>
+            <TextArea fx:id="txtCola" editable="false" prefRowCount="5" styleClass="cola-area" wrapText="true"/>
+        </VBox>
     </VBox>
 </StackPane>

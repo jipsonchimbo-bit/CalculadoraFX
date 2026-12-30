@@ -1,6 +1,8 @@
 package ec.edu.espoch.calculadorainterface.controller.interfaces;
 
 import ec.edu.espoch.calculadorainterface.controller.model.ControllerModel;
+import ec.edu.espoch.calculadorainterface.model.object.Calculadora;
+import ec.edu.espoch.calculadorainterface.model.queue.ColaCalculadora;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -8,6 +10,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 /**
@@ -24,9 +27,13 @@ public class ControllerInterfaces implements Initializable {
     @FXML
     private Button btnLimpiar;
     @FXML
+    private Button btnAtenderCola;
+    @FXML
     private Label lblResultado;
     @FXML
     private Label lblError;
+    @FXML
+    private TextArea txtCola;
 
     private ControllerModel controllerModel;
 
@@ -53,6 +60,11 @@ public class ControllerInterfaces implements Initializable {
         txtNumero1.requestFocus();
     }
 
+    @FXML
+    private void handleAtenderCola(ActionEvent event) {
+        controllerModel.atenderSiguienteCola();
+    }
+
     public String getNumOne() {
         return txtNumero1.getText();
     }
@@ -64,6 +76,30 @@ public class ControllerInterfaces implements Initializable {
     public void mostrar(float respuesta) {
         ocultarError();
         lblResultado.setText("Resultado: " + respuesta);
+    }
+
+    public void mostrarMensajeCola(String mensaje) {
+        ocultarError();
+        lblResultado.setText(mensaje);
+    }
+
+    public void actualizarCola(ColaCalculadora colaCalculadora) {
+        if (txtCola == null) {
+            return;
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 1;
+        for (Calculadora c : colaCalculadora.obtenerTodo()) {
+            sb.append(i++)
+              .append(". ")
+              .append(c.getNumUno())
+              .append(" + ")
+              .append(c.getNumDos())
+              .append(" = ")
+              .append(c.getNumUno() + c.getNumDos())
+              .append("\n");
+        }
+        txtCola.setText(sb.toString());
     }
 
     public void mostrarError() {

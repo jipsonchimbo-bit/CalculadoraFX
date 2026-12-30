@@ -23,8 +23,8 @@
     -fx-border-radius: 26;
     -fx-border-color: rgba(147, 197, 253, 0.65);
     -fx-border-width: 1.5;
-    -fx-padding: 32;
-    -fx-spacing: 18;
+    -fx-padding: 28;
+    -fx-spacing: 14;
     -fx-effect: dropshadow(
         gaussian,
         rgba(2, 6, 23, 0.55),
@@ -62,7 +62,7 @@
 .titulo,
 .title {
     -fx-font-family: "Arial Black", "Segoe UI Black", sans-serif;
-    -fx-font-size: 32px;
+    -fx-font-size: 30px;
     -fx-text-fill: #0F172A;
     -fx-effect: dropshadow(
         gaussian,
@@ -76,7 +76,7 @@
 
 .subtitulo,
 .subtitle {
-    -fx-font-size: 15px;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-text-fill: #475569;
 }
@@ -101,7 +101,7 @@
     -fx-border-radius: 14;
     -fx-border-color: #CBD5E1;
     -fx-border-width: 1.8;
-    -fx-padding: 12 15 12 15;
+    -fx-padding: 11 14 11 14;
     -fx-font-size: 15px;
     -fx-font-weight: bold;
     -fx-text-fill: #0F172A;
@@ -165,13 +165,13 @@
         #1E3A8A
     );
     -fx-text-fill: #FFFFFF;
-    -fx-font-size: 14px;
+    -fx-font-size: 13.5px;
     -fx-font-family: "Arial Black", "Segoe UI Black", sans-serif;
     -fx-background-radius: 16;
     -fx-border-radius: 16;
     -fx-border-color: rgba(255, 255, 255, 0.55);
     -fx-border-width: 1.5;
-    -fx-padding: 12 20 12 20;
+    -fx-padding: 12 16 12 16;
     -fx-cursor: hand;
     -fx-effect: dropshadow(
         gaussian,
@@ -194,14 +194,6 @@
     -fx-border-color: #FCD34D;
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
-    -fx-effect: dropshadow(
-        gaussian,
-        rgba(59, 130, 246, 0.55),
-        18,
-        0.3,
-        0,
-        7
-    );
 }
 
 .boton-operacion:pressed,
@@ -213,14 +205,6 @@
     );
     -fx-scale-x: 0.97;
     -fx-scale-y: 0.97;
-    -fx-effect: dropshadow(
-        gaussian,
-        rgba(15, 23, 42, 0.35),
-        6,
-        0.2,
-        0,
-        2
-    );
 }
 
 /*================== BOTÓN LIMPIAR / SECUNDARIO ==================*/
@@ -234,12 +218,12 @@
     );
     -fx-text-fill: #FFFFFF;
     -fx-font-family: "Arial Black", "Segoe UI Black", sans-serif;
-    -fx-font-size: 14px;
+    -fx-font-size: 13.5px;
     -fx-background-radius: 16;
     -fx-border-radius: 16;
     -fx-border-color: rgba(255, 255, 255, 0.45);
     -fx-border-width: 1.5;
-    -fx-padding: 12 20 12 20;
+    -fx-padding: 12 16 12 16;
     -fx-cursor: hand;
     -fx-effect: dropshadow(
         gaussian,
@@ -262,14 +246,6 @@
     -fx-border-color: #FECACA;
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
-    -fx-effect: dropshadow(
-        gaussian,
-        rgba(239, 68, 68, 0.5),
-        16,
-        0.3,
-        0,
-        7
-    );
 }
 
 .boton-limpiar:pressed,
@@ -283,77 +259,83 @@
     -fx-scale-y: 0.97;
 }
 
-/*================== CONTENEDOR DE RESULTADO ==================*/
-.contenedor-resultado {
+/*================== BOTÓN COLA FIFO ==================*/
+.btn-queue {
     -fx-background-color: linear-gradient(
         to bottom right,
-        #0F172A,
-        #1E3A8A
+        #F59E0B,
+        #D97706 65%,
+        #B45309
     );
-    -fx-background-radius: 20;
-    -fx-border-radius: 20;
-    -fx-border-color: #F59E0B;
-    -fx-border-width: 2;
-    -fx-padding: 18;
-    -fx-spacing: 6;
+    -fx-text-fill: #0F172A;
+    -fx-font-family: "Arial Black", "Segoe UI Black", sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(255, 255, 255, 0.55);
+    -fx-border-width: 1.5;
+    -fx-padding: 12 16 12 16;
+    -fx-cursor: hand;
     -fx-effect: dropshadow(
         gaussian,
-        rgba(15, 23, 42, 0.35),
-        14,
+        rgba(217, 119, 6, 0.38),
+        12,
         0.25,
         0,
         5
     );
 }
 
-.resultado-titulo {
-    -fx-text-fill: #FCD34D;
-    -fx-font-size: 13px;
-    -fx-font-weight: bold;
+.btn-queue:hover {
+    -fx-background-color: linear-gradient(
+        to bottom right,
+        #FBBF24,
+        #F59E0B 65%,
+        #D97706
+    );
+    -fx-border-color: #FEF3C7;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
 }
 
-/* Estilo principal del valor del resultado (alto contraste) */
+.btn-queue:pressed {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        #B45309,
+        #92400E
+    );
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/*================== RESULTADO ==================*/
 .resultado-valor,
 .result-label {
     -fx-font-family: "Consolas", "Courier New", monospace;
-    -fx-font-size: 32px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
-    -fx-text-fill: #FFFFFF;
-    -fx-background-color: rgba(255, 255, 255, 0.12);
-    -fx-background-radius: 12;
-    -fx-padding: 8 14 8 14;
-    -fx-effect: dropshadow(
-        gaussian,
-        rgba(0, 0, 0, 0.35),
-        8,
-        0.2,
-        0,
-        2
-    );
-}
-
-/* Si el resultado está suelto sobre el panel blanco (sin .contenedor-resultado) */
-.contenedor-principal > .resultado-valor,
-.contenedor-principal > .result-label,
-.card > .resultado-valor,
-.card > .result-label {
+    -fx-text-fill: #0F172A;
     -fx-background-color: #EFF6FF;
     -fx-border-color: #1D4ED8;
     -fx-border-width: 2;
+    -fx-background-radius: 12;
     -fx-border-radius: 12;
-    -fx-text-fill: #0F172A;
+    -fx-padding: 8 14 8 14;
 }
 
-.mensaje {
+/*================== ÁREA DE COLA ==================*/
+.cola-area {
+    -fx-font-family: "Consolas", "Courier New", monospace;
     -fx-font-size: 13px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1E3A8A;
+    -fx-text-fill: #0F172A;
+    -fx-control-inner-background: #F8FAFC;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #93C5FD;
+    -fx-border-width: 1.5;
 }
 
-.contenedor-resultado .mensaje {
-    -fx-text-fill: #E2E8F0;
-}
-
+/*================== ERROR ==================*/
 .error-label {
     -fx-background-color: #FEF2F2;
     -fx-background-radius: 12;
